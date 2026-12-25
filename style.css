@@ -1,0 +1,548 @@
+
+/* Основные настройки */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #101010;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Шапка сайта */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 6%;
+    border-bottom: 1px solid #333333;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+span {
+    color: #d8b578;
+}
+
+/* Меню навигации */
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d8b578;
+}
+
+/* Главный экран */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 6%;
+    overflow: hidden;
+}
+
+/* Фотография автомобиля */
+.hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 75%;
+    height: 100%;
+    background-image: url("assets/detailing.png");
+    background-size: 200% 200%;
+    background-position: left top;
+    background-repeat: no-repeat;
+}
+
+/* Затемнение фотографии */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #101010 5%,
+        rgba(16, 16, 16, 0.8) 35%,
+        transparent 100%
+    );
+}
+
+/* Текст главного экрана */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.subtitle {
+    color: #d8b578;
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+h1 {
+    font-size: clamp(40px, 5vw, 76px);
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+p {
+    color: #cccccc;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 480px;
+}
+
+/* Кнопка записи */
+.button {
+    display: inline-block;
+    background: #d8b578;
+    color: #101010;
+    padding: 18px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Остальные разделы */
+.section {
+    padding: 70px 6%;
+    border-top: 1px solid #333333;
+}
+
+/* Адаптация под телефон */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 300px;
+    }
+
+    .hero {
+        padding-top: 320px;
+    }
+
+    .hero::after {
+        background: linear-gradient(
+            to bottom,
+            transparent,
+            #101010 300px
+        );
+    }
+}
+
+/* Заголовок раздела услуг */
+.section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Сетка карточек */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Карточка услуги */
+.service-card {
+    background: #1c1c1c;
+    border: 1px solid #333333;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #d8b578;
+}
+
+/* Изображения */
+.service-image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background-image: url("assets/detailing.png");
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+}
+
+.polishing {
+    background-position: right top;
+}
+
+.ceramic {
+    background-position: left bottom;
+}
+
+.interior {
+    background-position: right bottom;
+}
+
+/* Содержимое карточки */
+.service-content {
+    padding: 25px;
+}
+
+.service-content h3 {
+    font-size: 22px;
+    margin-top: 0;
+}
+
+.service-content p {
+    font-size: 16px;
+    min-height: 55px;
+}
+
+.price {
+    color: #d8b578;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* Кнопка карточки */
+.service-button {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border: 1px solid #d8b578;
+    color: #d8b578;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.service-button:hover {
+    background: #d8b578;
+    color: #101010;
+}
+
+/* Адаптация карточек под телефон */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-content p {
+        min-height: 0;
+    }
+}
+
+/* Галерея */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.gallery-photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border: 1px solid #333333;
+    background-image: url("assets/detailing.png");
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+    cursor: zoom-in;
+    transition: 0.3s;
+}
+
+.gallery-photo:hover {
+    border-color: #d8b578;
+    filter: brightness(1.2);
+}
+
+.car {
+    background-position: left top;
+}
+
+/* Всплывающее окно */
+#photo-dialog {
+    position: relative;
+    width: 90%;
+    max-width: 1000px;
+    padding: 0;
+    background: #101010;
+    border: 1px solid #d8b578;
+}
+
+#photo-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+#large-photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background-image: url("assets/detailing.png");
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+}
+
+/* Кнопка закрытия */
+#close-photo {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 45px;
+    height: 45px;
+    background: #101010;
+    color: #d8b578;
+    border: 1px solid #d8b578;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Контакты */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.contact-info h2 {
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+/* Форма записи */
+#booking-form {
+    background: #1c1c1c;
+    padding: 30px;
+    border: 1px solid #66543a;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#booking-form h3 {
+    font-size: 26px;
+    margin: 0 0 15px;
+}
+
+#booking-form input,
+#booking-form select {
+    width: 100%;
+    padding: 15px;
+    background: #101010;
+    color: #ffffff;
+    border: 1px solid #444444;
+    font-size: 16px;
+}
+
+#booking-form input:focus,
+#booking-form select:focus {
+    outline: 1px solid #d8b578;
+}
+
+.submit-button {
+    padding: 18px;
+    background: #d8b578;
+    color: #101010;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #ffffff;
+}
+
+#form-message {
+    color: #8bd19c;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Нижняя часть сайта */
+.footer {
+    padding: 30px 6%;
+    border-top: 1px solid #333333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer p {
+    font-size: 14px;
+}
+
+.footer a {
+    color: #d8b578;
+    text-decoration: none;
+}
+
+/* Мобильная версия контактов */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    #booking-form {
+        padding: 20px;
+    }
+}
+
+/* Закреплённое меню */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(16, 16, 16, 0.96);
+}
+
+html {
+    scroll-padding-top: 85px;
+}
+
+/* Анимация появления */
+.reveal-visible {
+    animation: fadeUp 0.7s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Доступность анимаций */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-visible {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 125px;
+    }
+
+    .header {
+        padding: 15px 5%;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+}
+
+// Анимация при прокрутке
+const animatedElements = document.querySelectorAll(
+    ".service-card, .gallery-photo, .contact-info, #booking-form"
+);
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("reveal-visible");
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+
+}
+
+/* Улучшение мобильной версии */
+@media (max-width: 768px) {
+
+    .hero-image {
+        height: 260px;
+    }
+
+    .hero {
+        padding-top: 280px;
+        min-height: auto;
+    }
+
+    .hero::after {
+        background: linear-gradient(
+            to bottom,
+            transparent 120px,
+            #101010 260px
+        );
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 9vw, 40px);
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero .button {
+        width: 100%;
+        text-align: center;
+    }
+}

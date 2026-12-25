@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK AUTO — Детейлинг</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <a class="logo" href="#home">
+            BLACK <span>AUTO</span>
+        </a>
+
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#services">Услуги</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero" id="home">
+        <div class="hero-image"></div>
+
+        <div class="hero-content">
+            <div class="subtitle">DETAILING STUDIO</div>
+
+            <h1>Совершенство<br>в каждой <span>детали.</span></h1>
+
+            <p>Премиальный уход за вашим автомобилем.
+                Защита, восстановление и безупречный блеск.</p>
+
+            <a class="button" href="#contacts">Записаться</a>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="section" id="services">
+
+        <h2 class="section-title">Наши <span>услуги</span></h2>
+
+        <div class="services-grid">
+
+            <article class="service-card">
+                <div class="service-image polishing"></div>
+
+                <div class="service-content">
+                    <h3>Полировка кузова</h3>
+                    <p>Восстановление зеркального блеска автомобиля.</p>
+                    <div class="price">от 5 000 ₽</div>
+                    <a href="#contacts" class="service-button">
+                        Записаться
+                    </a>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="service-image ceramic"></div>
+
+                <div class="service-content">
+                    <h3>Керамическое покрытие</h3>
+                    <p>Защита кузова и сохранение глубины цвета.</p>
+                    <div class="price">от 12 000 ₽</div>
+                    <a href="#contacts" class="service-button">
+                        Записаться
+                    </a>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="service-image interior"></div>
+
+                <div class="service-content">
+                    <h3>Химчистка салона</h3>
+                    <p>Глубокая очистка и восстановление интерьера.</p>
+                    <div class="price">от 4 000 ₽</div>
+                    <a href="#contacts" class="service-button">
+                        Записаться
+                    </a>
+                </div>
+            </article>
+
+        </div>
+
+        <p>Цены указаны для демонстрации.</p>
+
+    </section>
+
+    <!-- Галерея -->
+    <section class="section" id="gallery">
+
+        <h2 class="section-title">
+            Наша <span>галерея</span>
+        </h2>
+
+        <div class="gallery-grid">
+
+            <button class="gallery-photo car"
+                    aria-label="Автомобиль"></button>
+
+            <button class="gallery-photo polishing"
+                    aria-label="Полировка кузова"></button>
+
+            <button class="gallery-photo ceramic"
+                    aria-label="Керамическое покрытие"></button>
+
+            <button class="gallery-photo interior"
+                    aria-label="Интерьер автомобиля"></button>
+
+        </div>
+
+        <p>Демонстрационные изображения, созданные ИИ.</p>
+
+    </section>
+
+    <!-- Окно просмотра фотографии -->
+    <dialog id="photo-dialog" aria-label="Просмотр фотографии">
+        <button id="close-photo" aria-label="Закрыть">×</button>
+        <div id="large-photo"></div>
+    </dialog>
+
+    
+<!-- Контакты и форма записи -->
+<section class="section" id="contacts">
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <div class="subtitle">КОНТАКТЫ</div>
+
+            <h2>Запишитесь на <span>детейлинг</span></h2>
+
+            <p>Телефон: +7 (000) 000-00-00</p>
+            <p>Email: hello@blackauto.example</p>
+            <p>Ежедневно: 10:00–20:00</p>
+            <p>Демонстрационные контакты.</p>
+
+        </div>
+
+        <form id="booking-form">
+
+            <h3>Оставить заявку</h3>
+
+            <label for="client-name">Тестовое имя</label>
+            <input id="client-name" type="text"
+                   placeholder="Ваше имя" required>
+
+            <label for="car-model">Автомобиль</label>
+            <input id="car-model" type="text"
+                   placeholder="Марка и модель" required>
+
+            <label for="service-select">Услуга</label>
+            <select id="service-select" required>
+                <option value="">Выберите услугу</option>
+                <option>Полировка кузова</option>
+                <option>Керамическое покрытие</option>
+                <option>Химчистка салона</option>
+            </select>
+
+            <button type="submit" class="submit-button">
+                Проверить запись
+            </button>
+
+            <p>Демо-форма. Не вводите реальные персональные данные.</p>
+
+            <p id="form-message" role="status"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- Нижняя часть сайта -->
+<footer class="footer">
+    <div class="logo">BLACK <span>AUTO</span></div>
+    <p>Демонстрационный проект для портфолио.</p>
+    <a href="#home">Вернуться наверх</a>
+</footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
